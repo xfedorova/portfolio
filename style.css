@@ -611,6 +611,12 @@ html.view-pictures .pictures {
   overflow: hidden;
 }
 
+.pictures__item picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .pictures__item img {
   width: 100%;
   height: 100%;
