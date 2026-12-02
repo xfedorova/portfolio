@@ -205,12 +205,10 @@ html.view-pictures .view-switch__item[data-view="pictures"]::before {
   flex: none;
 }
 
-html.view-pictures .view-switch__item:hover {
-  opacity: 0.5;
-}
-
+html.view-pictures .view-switch__item:hover,
 .view-switch__item:hover {
-  opacity: 0.5;
+  color: var(--text-strong);
+  opacity: 1;
 }
 
 .lang-switch__item {
@@ -223,8 +221,10 @@ html.view-pictures .view-switch__item:hover {
   opacity: 0.3;
 }
 
-.lang-switch__item:hover {
-  opacity: 0.5;
+.lang-switch__item:hover,
+.lang-switch__item:not([aria-current="page"]):hover {
+  color: var(--text-strong);
+  opacity: 1;
   text-decoration: none;
 }
 
