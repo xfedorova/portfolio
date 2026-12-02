@@ -340,6 +340,21 @@ html.view-pictures .view-switch__item:hover {
   justify-self: start;
 }
 
+.projects__title [data-view-title="pictures"],
+.projects__count [data-view-title="pictures"] {
+  display: none;
+}
+
+html.view-pictures .projects__title [data-view-title="list"],
+html.view-pictures .projects__count [data-view-title="list"] {
+  display: none;
+}
+
+html.view-pictures .projects__title [data-view-title="pictures"],
+html.view-pictures .projects__count [data-view-title="pictures"] {
+  display: inline;
+}
+
 .cv-experience-label {
   display: none;
 }
@@ -1053,7 +1068,7 @@ body.cv-open {
 
   .projects__head {
     display: grid;
-    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-columns: minmax(88px, max-content) minmax(0, 1fr);
     gap: 0 12px;
     margin-bottom: 145px;
     align-items: baseline;

@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=pictures-2" />
+  <link rel="stylesheet" href="style.css?v=pictures-3" />
   <script>
     if (new URLSearchParams(location.search).get("view") === "pictures") {
       document.documentElement.classList.add("view-pictures");
@@ -94,8 +94,14 @@
   <main>
     <section class="projects" id="projects" aria-labelledby="projects-heading">
       <div class="projects__head">
-        <h1 id="projects-heading" class="projects__title">Projects</h1>
-        <p class="projects__count" aria-label="6 projects">(6)</p>
+        <h1 id="projects-heading" class="projects__title">
+          <span data-view-title="list">Projects</span>
+          <span data-view-title="pictures">Pictures</span>
+        </h1>
+        <p class="projects__count">
+          <span data-view-title="list" aria-label="6 projects">(6)</span>
+          <span data-view-title="pictures" aria-label="20 pictures">(20)</span>
+        </p>
       </div>
 
       <ul class="projects__list" data-view-panel="list">
