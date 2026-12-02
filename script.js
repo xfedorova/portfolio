@@ -3,7 +3,14 @@
   const headerInner = document.querySelector(".site-header__inner");
   const identitySlot = document.querySelector(".header-identity-slot");
   const identity = document.querySelector(".header-identity");
-  const langSwitch = document.querySelector(".lang-switch");
+  const tools = document.querySelector(".header-tools");
+  const viewButtons = document.querySelectorAll("[data-view]");
+  const listPanel = document.querySelector("[data-view-panel='list']");
+  const picturesPanel = document.querySelector("[data-view-panel='pictures']");
+  const langLinks = [...document.querySelectorAll(".lang-switch__item")].map((link) => ({
+    el: link,
+    href: link.getAttribute("href").split("?")[0],
+  }));
   const openCvBtn = document.querySelector("[data-open-cv]");
   const cvDialog = document.querySelector("#cv-dialog");
   const closeCvControls = document.querySelectorAll("[data-close-cv]");
@@ -22,10 +29,59 @@
     identity.style.width = "";
     identity.style.left = "";
     if (identitySlot) identitySlot.style.height = "";
-    if (langSwitch) {
-      langSwitch.classList.remove("is-fixed");
-      langSwitch.style.right = "";
+    if (tools) {
+      tools.classList.remove("is-fixed", "is-docked");
+      tools.style.right = "";
     }
+    document.body.classList.remove("has-dock");
+  }
+
+  function placeTools(shouldFix) {
+    if (!tools) return;
+    const dock = mobileMq.matches && shouldFix;
+
+    if (dock) {
+      tools.classList.remove("is-fixed");
+      tools.style.right = "";
+      tools.classList.add("is-docked");
+      document.body.classList.add("has-dock");
+      return;
+    }
+
+    tools.classList.remove("is-docked");
+    document.body.classList.remove("has-dock");
+
+    if (!mobileMq.matches && shouldFix && headerInner) {
+      const right = Math.max(window.innerWidth - headerInner.getBoundingClientRect().right, 0);
+      tools.style.right = `${right}px`;
+      tools.classList.add("is-fixed");
+      return;
+    }
+
+    tools.classList.remove("is-fixed");
+    tools.style.right = "";
+  }
+
+  function applyLangHrefs(view) {
+    const suffix = view === "pictures" ? "?view=pictures" : "";
+    langLinks.forEach(({ el, href }) => {
+      el.setAttribute("href", href + suffix);
+    });
+  }
+
+  function setView(view) {
+    const next = view === "pictures" ? "pictures" : "list";
+    document.documentElement.classList.toggle("view-pictures", next === "pictures");
+    if (listPanel) listPanel.hidden = next !== "list";
+    if (picturesPanel) picturesPanel.hidden = next !== "pictures";
+    viewButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.view === next));
+    });
+    applyLangHrefs(next);
+    const url = new URL(window.location.href);
+    if (next === "pictures") url.searchParams.set("view", "pictures");
+    else url.searchParams.delete("view");
+    window.history.replaceState(null, "", url);
   }
 
   function measureIdentity() {
@@ -49,14 +105,11 @@
       identity.style.left = `${identityLeft}px`;
       identity.classList.add("is-fixed");
       header.classList.add("is-sticky");
-      if (langSwitch && headerInner) {
-        const right = Math.max(window.innerWidth - headerInner.getBoundingClientRect().right, 0);
-        langSwitch.style.right = `${right}px`;
-        langSwitch.classList.add("is-fixed");
-      }
     } else if (!shouldFix && identity.classList.contains("is-fixed")) {
       clearFixedIdentity();
     }
+
+    placeTools(shouldFix);
   }
 
   function setDetailsOpen(project, open) {
@@ -148,6 +201,14 @@
     onScroll();
   });
 
+  viewButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      setView(button.dataset.view);
+    });
+  });
+
+  setView(new URLSearchParams(window.location.search).get("view") === "pictures" ? "pictures" : "list");
   measureIdentity();
   onScroll();
 })();

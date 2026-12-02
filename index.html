@@ -8,8 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=en-4" />
-  <script defer src="script.js?v=en-3"></script>
+  <link rel="stylesheet" href="style.css?v=pictures-1" />
+  <script>
+    if (new URLSearchParams(location.search).get("view") === "pictures") {
+      document.documentElement.classList.add("view-pictures");
+    }
+  </script>
+  <script defer src="script.js?v=pictures-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#projects">К проектам</a>
@@ -22,8 +27,8 @@
             Ксения Афанасьева<br />
             Продуктовый дизайнер
           </p>
-          <button type="button" class="btn-text" data-open-cv aria-haspopup="dialog" aria-controls="cv-dialog" hidden>
-            Открыть CV
+          <button type="button" class="btn-text" data-open-cv aria-haspopup="dialog" aria-controls="cv-dialog">
+            Скачать CV
           </button>
         </div>
       </div>
@@ -65,10 +70,16 @@
           </p>
         </div>
       </div>
-      <nav class="lang-switch" aria-label="Язык">
-        <a class="lang-switch__item" href="index.html" lang="ru" hreflang="ru" aria-current="page">Рус</a>
-        <a class="lang-switch__item" href="en.html" lang="en" hreflang="en">Eng</a>
-      </nav>
+      <div class="header-tools">
+        <div class="view-switch" role="group" aria-label="Вид проектов">
+          <button type="button" class="view-switch__item" data-view="list" aria-pressed="true">Список</button>
+          <button type="button" class="view-switch__item" data-view="pictures" aria-pressed="false">Картинки</button>
+        </div>
+        <nav class="lang-switch" aria-label="Язык">
+          <a class="lang-switch__item" href="index.html" lang="ru" hreflang="ru" aria-current="page">Рус</a>
+          <a class="lang-switch__item" href="en.html" lang="en" hreflang="en">Eng</a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -79,7 +90,7 @@
         <p class="projects__count" aria-label="Всего проектов: 6">(6)</p>
       </div>
 
-      <ul class="projects__list">
+      <ul class="projects__list" data-view-panel="list">
         <!-- Snow Queen -->
         <li class="project" data-project>
           <div class="project__top">
@@ -435,6 +446,28 @@
           </div>
         </li>
       </ul>
+      <div class="pictures" data-view-panel="pictures" aria-label="Картинки проектов">
+        <figure class="pictures__item pic-1"><img src="assets/projects/noy/group-01.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-2 is-left"><img src="assets/projects/recast/main-01.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-3"><img src="assets/projects/snow-queen/mannequin.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-4 is-top"><img src="assets/projects/noy/product-02.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-5 is-sun"><img src="assets/projects/snow-queen/block.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-6"><img src="assets/projects/recast/group-01.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-7"><img src="assets/projects/snow-queen/photo.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-8"><img src="assets/projects/bastion/preview-01.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-9 is-top"><img src="assets/projects/noy/product-03.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-10"><img src="assets/projects/bastion/preview-02.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-11"><img src="assets/projects/snow-queen/preview.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-12"><img src="assets/projects/recast/main-02.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-13"><img src="assets/projects/noy/block.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-14 is-top"><img src="assets/projects/recast/group-02.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-15"><img src="assets/projects/noy/group-03.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-16"><img src="assets/projects/bastion/preview-03.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-17 is-left"><img src="assets/projects/recast/catalog.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-18"><img src="assets/projects/noy/group-02.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-19 is-right"><img src="assets/projects/recast/main-01.jpg" alt="" /></figure>
+        <figure class="pictures__item pic-20"><img src="assets/projects/recast/main-03.jpg" alt="" /></figure>
+      </div>
     </section>
   </main>
 
