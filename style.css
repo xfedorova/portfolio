@@ -938,9 +938,15 @@ body.cv-open {
   }
 
   .header-tools {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .header-tools .view-switch {
+    position: absolute;
+    top: 613px;
+    right: 0;
   }
 
   .header-tools.is-docked {
@@ -964,6 +970,9 @@ body.cv-open {
   }
 
   .header-tools.is-docked .view-switch {
+    position: static;
+    top: auto;
+    right: auto;
     order: 2;
   }
 
@@ -982,10 +991,6 @@ body.cv-open {
   }
 
   .header-identity__name {
-    padding-right: 156px;
-  }
-
-  body.has-dock .header-identity__name {
     padding-right: 0;
   }
 
@@ -1062,7 +1067,7 @@ body.cv-open {
   }
 
   .projects {
-    padding-top: 215px;
+    padding-top: 129px;
     padding-bottom: 48px;
   }
 
@@ -1070,7 +1075,7 @@ body.cv-open {
     display: grid;
     grid-template-columns: minmax(88px, max-content) minmax(0, 1fr);
     gap: 0 12px;
-    margin-bottom: 145px;
+    margin-bottom: 272px;
     align-items: baseline;
   }
 
